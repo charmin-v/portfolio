@@ -14,7 +14,7 @@ Just plain HTML and CSS — no frameworks, no build step.
 
 ## Live site
 
-https://charmin-v.github.io
+https://charmin-v.github.io/portfolio
 
 ## Course
 
