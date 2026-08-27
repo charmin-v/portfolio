@@ -1,0 +1,252 @@
+/* =========================================================
+   CS6.302 Software System Development — theme
+   Read as a technical report published by a research centre:
+   serif reading type, numbered sections, hairline rules,
+   a quiet indigo / forest palette. No terminal chrome.
+   ========================================================= */
+
+:root {
+  --paper: #eeede6;
+  --ink: #1c2029;
+  --ink-soft: #565c6d;
+  --rule: #cfc7b3;
+  --accent: #2b3a67;      /* indigo — primary links, numerals */
+  --accent-2: #3e5c50;    /* forest — secondary marks */
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', Quicksand, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.75;
+  margin: 0;
+  padding: 52px 20px 70px;
+  counter-reset: sect;
+}
+
+table {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 860px;
+  padding: 10px;
+  border-spacing: 10px;
+  margin: 0 auto 8px;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.light-text-row { color: var(--ink-soft); }
+
+/* flat, print-like shell — hairline separators instead of cards */
+body > table { background: transparent; border: none; box-shadow: none; padding: 0 6px; }
+body > table + table { margin-top: 6px; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(43,58,103,0.35);
+  transition: color .15s ease, border-color .15s ease;
+}
+a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
+hr { border: none; border-top: 1px solid var(--rule); margin: 30px 0; }
+
+/* ---- masthead: printed report title block, no boxed hero ---- */
+tr:has(#home) td { text-align: center; padding: 6px 8px 30px; }
+tr:has(#home) td::before {
+  content: "Technical Course Report \2014 Software Engineering Research Centre";
+  display: block;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 20px;
+}
+h1#home {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2.5rem;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+tr:has(#home) h3 {
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 3px 0;
+}
+tr:has(#home) td::after {
+  content: "";
+  display: block;
+  border-bottom: 3px double var(--rule);
+  width: 64%;
+  margin: 26px auto 0;
+}
+
+/* ---- contents row: quiet index line, not an app nav bar ---- */
+tr:has(> td > a[href="#about"]) td {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px 10px 22px;
+  border-bottom: 1px solid var(--rule);
+}
+tr:has(> td > a[href="#about"]) a {
+  color: var(--ink-soft);
+  font-weight: 600;
+  border-bottom: none;
+  padding: 2px 3px;
+}
+tr:has(> td > a[href="#about"]) a:hover { color: var(--accent); }
+
+/* ---- section headers: numbered like report sections, 01 / 02 / 03 ---- */
+b[id] {
+  counter-increment: sect;
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 9px;
+  margin: 10px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+b[id]::before {
+  content: counter(sect, decimal-leading-zero) "\2003";
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--accent-2);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* inline bold labels that aren't section headers */
+td b:not([id]) { font-family: var(--sans); font-weight: 700; color: var(--accent-2); font-size: 0.97em; }
+
+/* ---- lists: report clauses, not bullet points ---- */
+ul { list-style: none; padding-left: 2px; margin: 16px 0; }
+li { position: relative; padding-left: 26px; margin-bottom: 16px; }
+li::before {
+  content: "\2014";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+/* ---- generic table headers / cells (grading table, etc.) ---- */
+th {
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 10px;
+  border-bottom: 2px solid var(--ink);
+  text-align: left;
+}
+td { padding: 11px 10px; border-bottom: 1px solid var(--rule); font-size: 15px; font-family: var(--sans); }
+table[border="1"] { border: none; }
+
+/* ---- schedule / lab / exam tables (use the tg-* classes already present) ---- */
+table.tg { border: none; }
+.tg-7btt, .tg-bobw {
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+  padding: 12px 8px;
+}
+.tg-c3ow, .tg-8d8j {
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color .15s ease;
+}
+tbody tr:nth-child(even) > .tg-c3ow,
+tbody tr:nth-child(even) > .tg-8d8j { background: rgba(43,58,103,0.05); }
+tbody tr:hover > .tg-c3ow,
+tbody tr:hover > .tg-8d8j { background: rgba(62,92,80,0.09); }
+
+/* material links [Slides | Notes | Scripts] — quiet small caps, not buttons */
+.tg-c3ow a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(43,58,103,0.4);
+}
+.tg-c3ow a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+
+/* Moodle / submission links — one solid, sharp-cornered tag */
+.tg-8d8j a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  padding: 3px 10px;
+  border-bottom: none;
+  display: inline-block;
+}
+.tg-8d8j a:hover { background: var(--accent-2); }
+
+/* ---- footer: understated, no glow ---- */
+#txt {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+#txt::before {
+  content: "Live \2014 ";
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 700px) {
+  body { padding: 24px 10px 50px; font-size: 15px; }
+  table { font-size: 15px; }
+  h1#home { font-size: 1.55rem; }
+  b[id] { font-size: 0.72rem; }
+  tr:has(> td > a[href="#about"]) td { font-size: 11px; padding: 14px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, .tg-c3ow, .tg-8d8j { transition: none; }
+}
